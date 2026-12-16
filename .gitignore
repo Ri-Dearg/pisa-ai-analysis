@@ -1,0 +1,15 @@
+# Raw OECD PISA files (2-4 GB each): download from the OECD, never commit
+data/*.SAS7BDAT
+data/*.sas7bdat
+data/*.SAS
+data/*.sav
+data/*.zip
+
+# Python / Jupyter
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.ruff_cache/
+
+# macOS
+.DS_Store
