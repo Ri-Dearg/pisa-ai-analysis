@@ -13,17 +13,22 @@ continuous, as in the notebook's single-group CFAs.
 
 Attributes:
     LEVELS: Invariance models, from least to most constrained.
+    FLAT: Steepest slope of the chi-square that still counts as a minimum. The optimiser's
+        own ``success`` flag isn't used, because it is often false at a good minimum, once
+        rounding error stops it from going further.
 
 """
 
+import warnings
 from collections.abc import Sequence
 from typing import NamedTuple
 
 import numpy as np
 import pandas as pd
-from scipy.optimize import minimize
+from scipy.optimize import approx_fprime, minimize
 
 LEVELS = ('configural', 'metric', 'scalar')
+FLAT = 0.1
 
 
 class Moments(NamedTuple):
@@ -117,7 +122,7 @@ def _chi2(
 
 
 def fit(groups: Sequence[Moments], factors: Sequence[int], level: str) -> dict:
-    """Fit one invariance model to two groups.
+    """Fit one invariance model to two groups, and warn if the fit isn't at a minimum.
 
     Args:
         groups: Moments of the two groups; the first is the reference.
@@ -134,6 +139,10 @@ def fit(groups: Sequence[Moments], factors: Sequence[int], level: str) -> dict:
     for method in ('BFGS', 'L-BFGS-B'):
         options = {'maxiter': 5000}
         theta = minimize(_chi2, theta, args=args, method=method, options=options).x
+    slope = np.abs(approx_fprime(theta, _chi2, 1.5e-8, *args)).max()
+    if not slope < FLAT:
+        msg = f'The {level} model may not have converged (steepest slope {slope:.2g})'
+        warnings.warn(msg, RuntimeWarning, stacklevel=2)
     chi2, p, n = _chi2(theta, *args), len(factors), sum(g.n for g in groups)
     df = p * (p + 3) - len(theta)
     base = sum(
