@@ -81,3 +81,33 @@ VALID = {
     'ESCS': (-10, 10),
     'ICTINFO': (-10, 10),
 }
+
+
+def country_block(path: Path, reader: Reader, country: str) -> tuple[int, int]:
+    """Locate the contiguous rows belonging to one country.
+
+    The OECD files are sorted by country, so reading only ``CNT`` once and then
+    the full column set for that block is far faster than a full read.
+
+    Args:
+        path: Raw OECD file.
+        reader: pyreadstat reader for the file's format.
+        country: Three-letter PISA country code.
+
+    Returns:
+        The row offset of the country's first student and the number of rows.
+
+    Raises:
+        ValueError: If the country is missing or its rows are not contiguous.
+
+    """
+    cnt, _ = reader(path, usecols=['CNT'])
+    idx = cnt.index[cnt['CNT'] == country]
+    if idx.empty:
+        msg = f'{country} not found in {path.name}'
+        raise ValueError(msg)
+    first, last = int(idx[0]), int(idx[-1])
+    if last - first + 1 != len(idx):
+        msg = f'{country} rows are not contiguous in {path.name}'
+        raise ValueError(msg)
+    return first, len(idx)
