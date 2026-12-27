@@ -59,7 +59,7 @@ Then run the notebooks in this order, because the last two check their figures a
 | `comparison_questions.ipynb` | Is it only these six questions, or did students answer everything lower? |
 | `comparability_checks.ipynb` | Do the differences between the two surveys explain the fall, and what goes with Ireland's extra fall? |
 
-`mgcfa.py` fits the multi-group factor analysis for the notebooks, because semopy can't hold parameters equal across groups.
+`multigroup_factor_analysis.py` fits the multi-group factor analysis for the notebooks, because semopy can't hold parameters equal across groups.
 
 ## Where each result in the paper comes from
 
