@@ -78,12 +78,12 @@ Then run the notebooks in this order, because the last two check their figures a
 
 The notebooks and this file cite sources as the paper does, in the ACM's numbered style. [1] to [24] are in the reference list of the paper, `paper/A00082654_Rory_Sheridan.pdf`. These six are used only in the notebooks:
 
-- [25] J. Buchholz and J. Hartig. 2019. Comparing attitudes across groups: An IRT-based item-fit statistic for the analysis of measurement invariance. *Applied Psychological Measurement* 43, 3 (2019), 241–250. https://doi.org/10.1177/0146621617748323
-- [26] M. Cichrová, A. Hladká, and P. Martinková. 2026. Refining effect size measures and classification for differential item functioning: Toward unified guidelines across methods. *British Journal of Mathematical and Statistical Psychology* (2026). https://doi.org/10.1111/bmsp.70060 Page numbers are for the open copy at https://arxiv.org/pdf/2606.21531
-- [27] R. DerSimonian and N. Laird. 1986. Meta-analysis in clinical trials. *Controlled Clinical Trials* 7, 3 (1986), 177–188. https://doi.org/10.1016/0197-2456(86)90046-2
-- [28] A. A. Igolkina and G. Meshcheryakov. 2020. semopy: A Python package for structural equation modeling. *Structural Equation Modeling* 27, 6 (2020), 952–963. https://doi.org/10.1080/10705511.2019.1704289
-- [29] M. G. Jodoin and M. J. Gierl. 2001. Evaluating Type I error and power rates using an effect size measure with the logistic regression procedure for DIF detection. *Applied Measurement in Education* 14, 4 (2001), 329–349. https://doi.org/10.1207/S15324818AME1404_2
-- [30] B. D. Zumbo. 1999. *A Handbook on the Theory and Methods of Differential Item Functioning (DIF): Logistic Regression Modeling as a Unitary Framework for Binary and Likert-Type (Ordinal) Item Scores*. Directorate of Human Resources Research and Evaluation, Department of National Defense, Ottawa. Retrieved December 16, 2026 from http://faculty.educ.ubc.ca/zumbo/DIF/handbook.pdf
+- [25] Janine Buchholz and Johannes Hartig. 2019. Comparing attitudes across groups: An IRT-based item-fit statistic for the analysis of measurement invariance. *Applied Psychological Measurement* 43, 3 (2019), 241–250. https://doi.org/10.1177/0146621617748323
+- [26] Michaela Cichrová, Adéla Hladká, and Patrícia Martinková. 2026. Refining effect size measures and classification for differential item functioning: Toward unified guidelines across methods. *British Journal of Mathematical and Statistical Psychology* (2026). Page numbers are for the open copy at https://arxiv.org/pdf/2606.21531. https://doi.org/10.1111/bmsp.70060
+- [27] Rebecca DerSimonian and Nan Laird. 1986. Meta-analysis in clinical trials. *Controlled Clinical Trials* 7, 3 (1986), 177–188. https://doi.org/10.1016/0197-2456(86)90046-2
+- [28] Anna A. Igolkina and Georgy Meshcheryakov. 2020. semopy: A Python package for structural equation modeling. *Structural Equation Modeling* 27, 6 (2020), 952–963. https://doi.org/10.1080/10705511.2019.1704289
+- [29] Michael G. Jodoin and Mark J. Gierl. 2001. Evaluating Type I error and power rates using an effect size measure with the logistic regression procedure for DIF detection. *Applied Measurement in Education* 14, 4 (2001), 329–349. https://doi.org/10.1207/S15324818AME1404_2
+- [30] Bruno D. Zumbo. 1999. *A Handbook on the Theory and Methods of Differential Item Functioning (DIF): Logistic Regression Modeling as a Unitary Framework for Binary and Likert-Type (Ordinal) Item Scores*. Directorate of Human Resources Research and Evaluation, Department of National Defense, Ottawa. Retrieved December 16, 2026 from http://faculty.educ.ubc.ca/zumbo/DIF/handbook.pdf
 
 ## Paper
 
