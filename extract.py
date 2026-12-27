@@ -145,3 +145,20 @@ def read_cycle(cycle: int) -> pd.DataFrame:
 
     df.insert(0, 'cycle', cycle)
     return df
+
+
+def main() -> None:
+    """Build the extract and print a short check of what was written."""
+    frames = [read_cycle(cycle) for cycle in SOURCES]
+    data = pd.concat(frames, ignore_index=True)
+    data.to_csv(OUT_CSV, index=False)
+
+    print(f'Wrote {OUT_CSV.name}: {len(data):,} rows x {data.shape[1]} columns')
+    counted = [*ITEMS, 'male', 'computer_based', 'ESCS', 'IMMIG', 'ISCEDP']
+    check = data.groupby('cycle')[counted].count()
+    check.insert(0, 'students', data.groupby('cycle').size())
+    print(check.T.to_string())
+
+
+if __name__ == '__main__':
+    main()
