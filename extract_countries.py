@@ -1,0 +1,61 @@
+"""Extract every country that asked the six online-information items in both cycles.
+
+Reads the OECD student files in ``data/``, applies the same harmonisation as
+``extract.py``, keeps the countries and economies with answers to all six items in
+PISA 2022 and PISA 2025, and writes ``data/pisa_countries_2022_2025.csv.gz``.
+``countries_comparison.ipynb`` works from that file only.
+
+The extract is student-level PISA data. The OECD's terms do not allow it to be
+redistributed, so it is ignored by git: rebuild it from the raw files instead.
+
+Run from the repository root (needs about 3 GB of free memory)::
+
+    python extract_countries.py
+
+Attributes:
+    OUT_CSV: Path of the harmonised extract.
+    MIN_ANSWERS: Fewest valid answers per item and cycle for a country to be kept.
+    READING: The ten plausible values in reading.
+    BIRTH: Birth month and year, used only to work out the test month.
+    AI_USE: AI-use variables, which exist in 2025 only.
+    VALID_EXTRA: Valid ranges for the variables ``extract.py`` does not read.
+    COLUMNS: Column order of the extract.
+
+"""
+
+import numpy as np
+import pandas as pd
+
+from extract import DATA_DIR, ITEMS, RECODES, REPLICATES, SOURCES, VALID
+
+OUT_CSV = DATA_DIR / 'pisa_countries_2022_2025.csv.gz'
+MIN_ANSWERS = 300
+FIRST_AI_CYCLE = 2025
+
+READING = [f'PV{i}READ' for i in range(1, 11)]
+BIRTH = ['ST003D02T', 'ST003D03T']
+AI_USE = ['IC171Q10DA', 'AIUSESCH']
+VALID_EXTRA = {
+    'ST003D02T': (1, 12),
+    'ST003D03T': (2000, 2015),
+    'IC171Q10DA': (1, 6),
+    'AIUSESCH': (-10, 10),
+    **dict.fromkeys(READING, (-500, 2000)),
+}
+COLUMNS = [
+    'cycle',
+    'CNT',
+    'OECD',
+    'CNTSCHID',
+    'test_year',
+    'test_month',
+    'male',
+    'ESCS',
+    'IMMIG',
+    'ISCEDP',
+    *ITEMS,
+    *AI_USE,
+    *READING,
+    'W_FSTUWT',
+    *REPLICATES,
+]
