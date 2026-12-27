@@ -1,0 +1,24 @@
+\begin{table}[t]
+\caption{Robustness and sensitivity checks: does the conclusion change?}
+\label{tab:robustness}
+\begin{tabular}{llll}
+\toprule
+ & Main & Alternative & Conclusion changes? \\
+Check &  &  &  \\
+\midrule
+Weighting & Weighted: 5/6 significant, 1/6 positive & Unweighted: 5/6 significant, 1/6 positive & No \\
+Coding & Binary \% agree: 5/6 significant, 1/6 positive & Four-point weighted mean: 5/6 significant, 0/6 positive & Yes: Flag wrong info \\
+Test & BRR z-test: 5/6 significant, 1/6 positive & Mann-Whitney U (unweighted): 5/6 significant, 0/6 positive & Yes: Flag wrong info \\
+Missing data & Available-case: 5/6 significant, 1/6 positive & Complete-case: 5/6 significant, 1/6 positive & No \\
+Same-answer students & Kept: 5/6 significant, 1/6 positive & Without all ``strongly disagree'': 6/6 significant, 1/6 positive & Yes: Flag wrong info \\
+Non-response & Items analysed as answered & Missingness differs by cycle for 1/6 items (Holm); missing 8.7-9.9\% (2022), 9.8-12.4\% (2025) & See complete-case row \\
+DIF purification & Unpurified: 6/6 negligible & Purified (2 anchors): 6/6 negligible & No \\
+Multiple testing & Holm: 5/6 significant, 1/6 positive & Benjamini-Hochberg: 5/6 significant, 1/6 positive & No \\
+Prior & Beta(1, 1) & Jeffreys Beta(0.5, 0.5): largest change in posterior mean 0.008 pp, in P(ROPE) 0.001 & No \\
+ROPE ±2 pp & ±3 pp: 1 inside, 5 outside, 0 undecided & ±2 pp: 0 inside, 5 outside, 1 undecided & Yes: Flag wrong info \\
+ROPE ±5 pp & ±3 pp: 1 inside, 5 outside, 0 undecided & ±5 pp: 1 inside, 4 outside, 1 undecided & Yes: Discuss: teachers \\
+Composite missing data & Complete-case: -0.119 [-0.141, -0.096], p <0.001 & Available-case: -0.117 [-0.139, -0.095], p <0.001 & No \\
+Composite weighting & Weighted BRR z-test p <0.001 & Unweighted Welch p <0.001, d -0.231 & No \\
+\bottomrule
+\end{tabular}
+\end{table}
