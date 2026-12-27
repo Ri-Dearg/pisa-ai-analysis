@@ -76,3 +76,31 @@ def raw_columns(cycle: int) -> list[str]:
         'W_FSTUWT',
         *REPLICATES,
     ]
+
+
+def harmonise(df: pd.DataFrame, cycle: int) -> pd.DataFrame:
+    """Set non-response codes to missing and give both cycles the same columns.
+
+    PISA records age in completed months between birth and testing, so the test month
+    is the birth month plus ``AGE`` in months.
+
+    Args:
+        df: Raw rows with the columns from ``raw_columns``.
+        cycle: PISA cycle year, 2022 or 2025.
+
+    Returns:
+        One row per student with the columns in ``COLUMNS``.
+
+    """
+    df = df.copy()
+    source, codes = RECODES['male'][cycle]
+    df['male'] = df[source].map(codes)
+    for col, (low, high) in (VALID | VALID_EXTRA).items():
+        if col in df:
+            df[col] = df[col].where(df[col].between(low, high))
+    months = 12 * df['ST003D03T'] + df['ST003D02T'] - 1 + (12 * df['AGE']).round()
+    df['test_year'], df['test_month'] = months // 12, months % 12 + 1
+    df['cycle'] = cycle
+    weights = ['W_FSTUWT', *REPLICATES]
+    df[weights] = df[weights].round(5)
+    return df.reindex(columns=COLUMNS)
