@@ -59,3 +59,20 @@ COLUMNS = [
     'W_FSTUWT',
     *REPLICATES,
 ]
+
+
+def raw_columns(cycle: int) -> list[str]:
+    """Return the variables to read from one cycle's raw file."""
+    recoded = {RECODES['male'][cycle][0]}
+    ai_use = AI_USE if cycle >= FIRST_AI_CYCLE else []
+    base = ['CNT', 'OECD', 'CNTSCHID', 'AGE', 'ESCS', 'IMMIG', 'ISCEDP']
+    return [
+        *base,
+        *BIRTH,
+        *sorted(recoded),
+        *ITEMS,
+        *ai_use,
+        *READING,
+        'W_FSTUWT',
+        *REPLICATES,
+    ]
