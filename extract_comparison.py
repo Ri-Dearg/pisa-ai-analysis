@@ -60,3 +60,42 @@ WEIGHTS = ['W_FSTUWT', *REPLICATES]
 BACKGROUND = ['ESCS', 'IMMIG', 'ISCEDP']
 QUESTIONS = [*ITEMS, *ICT, *MAIN_4, *MAIN_5, *FAMILY, EFFORT]
 COLUMNS = ['cycle', 'CNT', 'male', *BACKGROUND, *QUESTIONS, *WEIGHTS]
+
+
+def read_cycle(cycle: int) -> pd.DataFrame:
+    """Read one cycle, keep the 18 countries and set non-response codes to missing.
+
+    Args:
+        cycle: PISA cycle year, 2022 or 2025.
+
+    Returns:
+        One row per student with the columns in ``COLUMNS``. ``male`` is 1 for boys and
+        0 for girls, or for "female / other" in 2025.
+
+    """
+    path, reader = SOURCES[cycle]
+    source, codes = RECODES['male'][cycle]
+    raw, _ = reader(path, usecols=['CNT', source, *BACKGROUND, *QUESTIONS, *WEIGHTS])
+    data = raw[raw['CNT'].isin(COUNTRIES)].copy()
+    data['male'] = data[source].map(codes)
+    data['cycle'] = cycle
+    for col, (low, high) in (VALID | VALID_EXTRA).items():
+        if col in data:
+            data[col] = data[col].where(data[col].between(low, high))
+    data[WEIGHTS] = data[WEIGHTS].round(5)
+    return data[COLUMNS]
+
+
+def main() -> None:
+    """Build the extract and print a short check of what was written."""
+    data = pd.concat([read_cycle(cycle) for cycle in SOURCES], ignore_index=True)
+    data = data.sort_values(['cycle', 'CNT'], kind='stable')
+    data.to_csv(OUT_CSV, index=False)
+
+    print(f'Wrote {OUT_CSV.name}: {len(data):,} rows x {data.shape[1]} columns')
+    print('Countries:', data['CNT'].nunique())
+    print('Missing weights:', int(data['W_FSTUWT'].isna().sum()))
+
+
+if __name__ == '__main__':
+    main()
