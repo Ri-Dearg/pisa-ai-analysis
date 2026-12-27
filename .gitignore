@@ -5,6 +5,10 @@ data/*.SAS
 data/*.sav
 data/*.zip
 
+# Student-level extracts: the OECD's terms don't allow redistribution, so never commit
+data/*.csv
+data/*.csv.gz
+
 # Python / Jupyter
 .venv/
 __pycache__/
