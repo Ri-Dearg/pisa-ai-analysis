@@ -15,5 +15,15 @@ __pycache__/
 .ipynb_checkpoints/
 .ruff_cache/
 
+# LaTeX build files
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+
 # macOS
 .DS_Store
