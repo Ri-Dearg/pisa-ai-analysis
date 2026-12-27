@@ -104,3 +104,31 @@ def harmonise(df: pd.DataFrame, cycle: int) -> pd.DataFrame:
     weights = ['W_FSTUWT', *REPLICATES]
     df[weights] = df[weights].round(5)
     return df.reindex(columns=COLUMNS)
+
+
+def asked_everything(df: pd.DataFrame) -> set[str]:
+    """Return the countries with at least ``MIN_ANSWERS`` valid answers to every item."""
+    answers = df.groupby('CNT')[ITEMS].count().min(axis=1)
+    return set(answers.index[answers >= MIN_ANSWERS])
+
+
+def main() -> None:
+    """Build the extract and print a short check of what was written."""
+    frames = []
+    for cycle, (path, reader) in SOURCES.items():
+        raw, _ = reader(path, usecols=raw_columns(cycle))
+        frames.append(harmonise(raw[raw['CNT'] != ''], cycle))
+    keep = sorted(set.intersection(*(asked_everything(f) for f in frames)))
+    data = pd.concat([f[f['CNT'].isin(keep)] for f in frames], ignore_index=True)
+    data = data.sort_values(['cycle', 'CNT'], kind='stable')
+    data.to_csv(OUT_CSV, index=False)
+
+    print(f'Wrote {OUT_CSV.name}: {len(data):,} rows x {data.shape[1]} columns')
+    print(f'{len(keep)} countries and economies: {" ".join(keep)}')
+    complete = data[ITEMS].notna().all(axis=1).groupby(data['cycle']).sum()
+    print('Complete on all six items:', complete.to_dict())
+    print('Missing weights:', int(np.isnan(data['W_FSTUWT']).sum()))
+
+
+if __name__ == '__main__':
+    main()
