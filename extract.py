@@ -111,3 +111,37 @@ def country_block(path: Path, reader: Reader, country: str) -> tuple[int, int]:
         msg = f'{country} rows are not contiguous in {path.name}'
         raise ValueError(msg)
     return first, len(idx)
+
+
+def read_cycle(cycle: int) -> pd.DataFrame:
+    """Read and harmonise one cycle's Irish students.
+
+    Args:
+        cycle: PISA cycle year, 2022 or 2025.
+
+    Returns:
+        One row per Irish student, with a ``cycle`` column, harmonised ``male``
+        (1 = male, 0 = female, or "female / other" in 2025) and ``computer_based``
+        flags, and out-of-range codes set to missing.
+
+    """
+    path, reader = SOURCES[cycle]
+    sources = {source for source, _ in (spec[cycle] for spec in RECODES.values())}
+    offset, n_rows = country_block(path, reader, COUNTRY)
+    df, _ = reader(
+        path,
+        usecols=[*COMMON, *sorted(sources)],
+        row_offset=offset,
+        row_limit=n_rows,
+    )
+
+    for new_col, spec in RECODES.items():
+        source, codes = spec[cycle]
+        df[new_col] = df[source].map(codes)
+    df = df.drop(columns=sorted(sources))
+
+    for col, (low, high) in VALID.items():
+        df[col] = df[col].where(df[col].between(low, high))
+
+    df.insert(0, 'cycle', cycle)
+    return df
