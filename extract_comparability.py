@@ -69,3 +69,50 @@ COLUMNS = [
     *ONE_CYCLE[2022],
     *ONE_CYCLE[2025],
 ]
+
+
+def read_cycle(cycle: int, countries: set[str]) -> pd.DataFrame:
+    """Read one cycle, keep the given countries and set non-response codes to missing.
+
+    Args:
+        cycle: PISA cycle year, 2022 or 2025.
+        countries: Three-letter codes of the countries to keep.
+
+    Returns:
+        One row per student with the columns in ``COLUMNS``.
+
+    """
+    path, reader = SOURCES[cycle]
+    columns = ['CNT', *ITEMS, 'ICTINFO', *QUESTIONS, *ONE_CYCLE[cycle]]
+    raw, _ = reader(path, usecols=columns)
+    data = raw[raw['CNT'].isin(countries)].copy()
+    data['cycle'] = cycle
+    for col, (low, high) in (VALID | VALID_EXTRA).items():
+        if col in data:
+            data[col] = data[col].where(data[col].between(low, high))
+    return data.reindex(columns=COLUMNS)
+
+
+def main() -> None:
+    """Build the extract, check it against the countries extract and write it."""
+    main_file = pd.read_csv(COUNTRIES_CSV, usecols=['cycle', 'CNT', *ITEMS])
+    countries = set(main_file['CNT'])
+    data = pd.concat([read_cycle(cycle, countries) for cycle in SOURCES])
+    data = data.sort_values(['cycle', 'CNT'], kind='stable').reset_index(drop=True)
+    same = len(data) == len(main_file) and all(
+        np.array_equal(data[c], main_file[c], equal_nan=c in ITEMS)
+        for c in ['cycle', 'CNT', *ITEMS]
+    )
+    if not same:
+        msg = (
+            f'The rows do not match {COUNTRIES_CSV.name}: run extract_countries.py again'
+        )
+        raise ValueError(msg)
+    data.to_csv(OUT_CSV, index=False)
+
+    print(f'Wrote {OUT_CSV.name}: {len(data):,} rows x {data.shape[1]} columns')
+    print(f'Same students and answers as {COUNTRIES_CSV.name}')
+
+
+if __name__ == '__main__':
+    main()
