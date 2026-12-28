@@ -1,0 +1,29 @@
+% Sources: outputs/tables/table1_sample.tex (info_checking_analysis.ipynb) and
+% outputs/tables/table19_schoolwork.tex and table20_allowances.tex (comparability_checks.ipynb).
+\begin{table}[t]
+\caption{The two Irish samples, and the fall in the average of the six answers (1--4 scale) once each difference between them is allowed for. Counts are unweighted, and percentages and means are weighted. Brackets give 95\% confidence intervals.}
+\label{tab:sample}
+\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrl@{}}
+\toprule
+ & 2022 & 2025 & Change in the average \\
+\midrule
+Students (schools) & 5,569 (170) & 6,356 (172) & \\
+Answered all six & 4,876 & 5,443 & $-$0.119 [$-$0.141, $-$0.096] \\
+\midrule
+Boys, \% & 51.3 & 49.2 & \\
+ESCS, mean & 0.33 & 0.33 & \\
+Immigrant background, \% & 17.4 & 23.1 & \\
+Lower secondary, \% & 26.3 & 66.5 & $-$0.123 [$-$0.146, $-$0.101]$^{a}$ \\
+\addlinespace[2pt]
+Took part, \% of sampled & 76.8 & 84.7 & $-$0.110 [$-$0.134, $-$0.086]$^{b}$ \\
+``Strongly disagree'' to all six, \% & 1.7 & 3.9 & $-$0.087 [$-$0.106, $-$0.068]$^{c}$ \\
+Agree, 15 other questions, \% & 57.3 & 55.7 & $-$0.107 [$-$0.128, $-$0.086] \\
+Online schoolwork, mean (1--5) & 3.20 & 3.03 & $-$0.087 [$-$0.110, $-$0.064] \\
+\midrule
+All of these together & & & $-$0.058 [$-$0.080, $-$0.036] \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+{\footnotesize\raggedright $^{a}$All four held constant. $^{b}$The weakest quarter of readers stands in for absent students. $^{c}$These students left out. The other rows are held constant in a weighted regression.\par}
+\end{table}
