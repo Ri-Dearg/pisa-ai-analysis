@@ -1,6 +1,6 @@
 # CA2: checking and discussing online information (PISA 2022 and 2025)
 
-Code for the Data Analytics CA2 paper (TU Dublin, MSc Human-Centred AI): *Are Irish 15-year-olds checking online information less? A comparison of PISA 2022 and 2025 across 18 OECD countries*.
+Code for the Data Analytics CA2 paper (TU Dublin, MSc Human-Centred AI): *Are Irish 15-Year-Olds Checking Online Information Less? A Comparison of PISA 2022 and 2025 Across 18 OECD Countries*.
 
 > **AI-generated:** this README was written with an AI tool, from the repository's code and outputs. The paper's statements describe how AI tools were used across the project, including the code.
 
@@ -66,13 +66,17 @@ Then run the notebooks in this order, because the last two check their figures a
 | In the paper | Notebook | Saved as |
 | --- | --- | --- |
 | Table 1 (other studies of the same questions) | None: read from the studies | |
-| Table 2 (samples) | `info_checking_analysis`, `comparability_checks` | `table1`, `table19`, `table20` |
+| Table 2 (samples) | `info_checking_analysis`, `comparison_questions`, `comparability_checks` | `table1`, `table16`, `table19`, `table20` |
 | Table 3 (comparability) | `info_checking_analysis`, `comparability_checks` | `table2`, `table6`, `table18` |
 | Table 4 (change) | `info_checking_analysis`, `countries_comparison`, `comparability_checks` | `table3`, `table8`, `table9`, `table10`, `table21`, `table22` |
 | Table 5 (groups) | `countries_comparison`, `comparability_checks` | `table11` and the notebook's robustness cell |
-| Figure 1 | `comparison_questions` | `fig5_comparison_questions.pdf` |
-| Figure 2 | `countries_comparison` | `fig3_countries.pdf` |
-| Figure 3 | `comparability_checks` | `fig7_schoolwork.pdf` |
+| Figure 1 (what is left of the fall) | `comparability_checks` | `fig8_allowances.pdf` |
+| Figure 2 (comparison questions) | `comparison_questions` | `fig5_comparison_questions.pdf` |
+| Figure 3 (countries) | `countries_comparison` | `fig3_countries.pdf` |
+| Figure 4 (online schoolwork) | `comparability_checks` | `fig7_schoolwork.pdf` |
+| Section 4.3, other digital use and remote teaching | `comparability_checks` | `table23`, `table24` |
+| Section 4.3, talk at home | `comparison_questions` | `table16` |
+| Section 4.3, online schoolwork and talk at home together | `comparability_checks` | `table25`, `table26` |
 
 ## Sources
 
