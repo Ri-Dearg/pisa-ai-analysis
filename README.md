@@ -32,11 +32,11 @@ Data source: Programme for International Student Assessment (PISA) Organisation 
 
 Numbers in square brackets are references, explained under [Sources](#sources).
 
-- Estimates use the final student weight and all 80 replicate weights [18, pp. 188, 196–198].
+- Estimates use the final student weight and all 80 replicate weights [17, pp. 188, 196–198].
 - Non-response codes are set to missing, and answers are kept as the OECD published them.
-- Countries count equally in averages [19, p. 20]. A country is compared only if more than half of its students answered all six questions in both cycles.
-- The smallest group with its own estimate in the Irish notebook has 70 students, above the OECD's minimum of 30 students and 5 schools [19, p. 19].
-- An asterisk marks countries that did not fully meet PISA's sampling standards in 2022 [17, pp. 15–19]. In Ireland, 77% of the students sampled took part in 2022, below the 80% standard [18, p. 333].
+- Countries count equally in averages [18, p. 20]. A country is compared only if more than half of its students answered all six questions in both cycles.
+- The smallest group with its own estimate in the Irish notebook has 70 students, above the OECD's minimum of 30 students and 5 schools [18, p. 19].
+- An asterisk marks countries that did not fully meet PISA's sampling standards in 2022 [16, pp. 15–19]. In Ireland, 77% of the students sampled took part in 2022, below the 80% standard [17, p. 333].
 - Nothing identifies students or schools, and only group results are saved.
 
 ## Run order
@@ -80,14 +80,14 @@ Then run the notebooks in this order, because the last two check their figures a
 
 ## Sources
 
-The notebooks and this file cite sources as the paper does, in the ACM's numbered style. [1] to [24] are in the reference list of the paper, `paper/A00082654_Rory_Sheridan.pdf`. These six are used only in the notebooks:
+The notebooks and this file cite sources as the paper does, in the ACM's numbered style. [1] to [23] are in the reference list of the paper, `paper/A00082654_Rory_Sheridan.pdf`. These six are used only in the notebooks:
 
-- [25] Janine Buchholz and Johannes Hartig. 2019. Comparing attitudes across groups: An IRT-based item-fit statistic for the analysis of measurement invariance. *Applied Psychological Measurement* 43, 3 (2019), 241–250. https://doi.org/10.1177/0146621617748323
-- [26] Michaela Cichrová, Adéla Hladká, and Patrícia Martinková. 2026. Refining effect size measures and classification for differential item functioning: Toward unified guidelines across methods. *British Journal of Mathematical and Statistical Psychology* (2026). Page numbers are for the open copy at https://arxiv.org/pdf/2606.21531. https://doi.org/10.1111/bmsp.70060
-- [27] Rebecca DerSimonian and Nan Laird. 1986. Meta-analysis in clinical trials. *Controlled Clinical Trials* 7, 3 (1986), 177–188. https://doi.org/10.1016/0197-2456(86)90046-2
-- [28] Anna A. Igolkina and Georgy Meshcheryakov. 2020. semopy: A Python package for structural equation modeling. *Structural Equation Modeling* 27, 6 (2020), 952–963. https://doi.org/10.1080/10705511.2019.1704289
-- [29] Michael G. Jodoin and Mark J. Gierl. 2001. Evaluating Type I error and power rates using an effect size measure with the logistic regression procedure for DIF detection. *Applied Measurement in Education* 14, 4 (2001), 329–349. https://doi.org/10.1207/S15324818AME1404_2
-- [30] Bruno D. Zumbo. 1999. *A Handbook on the Theory and Methods of Differential Item Functioning (DIF): Logistic Regression Modeling as a Unitary Framework for Binary and Likert-Type (Ordinal) Item Scores*. Directorate of Human Resources Research and Evaluation, Department of National Defense, Ottawa. Retrieved December 16, 2026 from http://faculty.educ.ubc.ca/zumbo/DIF/handbook.pdf
+- [24] Janine Buchholz and Johannes Hartig. 2019. Comparing attitudes across groups: An IRT-based item-fit statistic for the analysis of measurement invariance. *Applied Psychological Measurement* 43, 3 (2019), 241–250. https://doi.org/10.1177/0146621617748323
+- [25] Michaela Cichrová, Adéla Hladká, and Patrícia Martinková. 2026. Refining effect size measures and classification for differential item functioning: Toward unified guidelines across methods. *British Journal of Mathematical and Statistical Psychology* (2026). Page numbers are for the open copy at https://arxiv.org/pdf/2606.21531. https://doi.org/10.1111/bmsp.70060
+- [26] Rebecca DerSimonian and Nan Laird. 1986. Meta-analysis in clinical trials. *Controlled Clinical Trials* 7, 3 (1986), 177–188. https://doi.org/10.1016/0197-2456(86)90046-2
+- [27] Anna A. Igolkina and Georgy Meshcheryakov. 2020. semopy: A Python package for structural equation modeling. *Structural Equation Modeling* 27, 6 (2020), 952–963. https://doi.org/10.1080/10705511.2019.1704289
+- [28] Michael G. Jodoin and Mark J. Gierl. 2001. Evaluating Type I error and power rates using an effect size measure with the logistic regression procedure for DIF detection. *Applied Measurement in Education* 14, 4 (2001), 329–349. https://doi.org/10.1207/S15324818AME1404_2
+- [29] Bruno D. Zumbo. 1999. *A Handbook on the Theory and Methods of Differential Item Functioning (DIF): Logistic Regression Modeling as a Unitary Framework for Binary and Likert-Type (Ordinal) Item Scores*. Directorate of Human Resources Research and Evaluation, Department of National Defense, Ottawa. Retrieved December 16, 2026 from http://faculty.educ.ubc.ca/zumbo/DIF/handbook.pdf
 
 ## Paper
 
