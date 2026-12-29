@@ -57,7 +57,7 @@ Then run the notebooks in this order, because the last two check their figures a
 | `info_checking_analysis.ipynb` | Did the answers fall in Ireland, and did the questions keep their meaning? |
 | `countries_comparison.ipynb` | Did they fall further than in 17 other OECD countries, and did the gaps between groups change? |
 | `comparison_questions.ipynb` | Is it only these six questions, or did students answer everything lower? |
-| `comparability_checks.ipynb` | Do the differences between the two surveys explain the fall, and what goes with Ireland's extra fall? |
+| `comparability_checks.ipynb` | Do the differences between the two surveys explain the fall, and what is associated with Ireland's excess fall? |
 
 `multigroup_factor_analysis.py` fits the multi-group factor analysis for the notebooks, because semopy can't hold parameters equal across groups.
 
@@ -80,7 +80,7 @@ Then run the notebooks in this order, because the last two check their figures a
 
 ## Sources
 
-The notebooks and this file cite sources as the paper does, in the ACM's numbered style. [1] to [23] are in the reference list of the paper, `paper/A00082654_Rory_Sheridan.pdf`. These six are used only in the notebooks:
+The notebooks and this file cite sources as the paper does, in the ACM's numbered style. [1] to [23] are in the reference list of the paper, `paper/main.pdf`. These six are used only in the notebooks:
 
 - [24] Janine Buchholz and Johannes Hartig. 2019. Comparing attitudes across groups: An IRT-based item-fit statistic for the analysis of measurement invariance. *Applied Psychological Measurement* 43, 3 (2019), 241–250. https://doi.org/10.1177/0146621617748323
 - [25] Michaela Cichrová, Adéla Hladká, and Patrícia Martinková. 2026. Refining effect size measures and classification for differential item functioning: Toward unified guidelines across methods. *British Journal of Mathematical and Statistical Psychology* (2026). Page numbers are for the open copy at https://arxiv.org/pdf/2606.21531. https://doi.org/10.1111/bmsp.70060
