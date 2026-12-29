@@ -36,7 +36,7 @@ Numbers in square brackets are references, explained under [Sources](#sources).
 - Non-response codes are set to missing, and answers are kept as the OECD published them.
 - Countries count equally in averages [18, p. 20]. A country is compared only if more than half of its students answered all six questions in both cycles.
 - The smallest group with its own estimate in the Irish notebook has 70 students, above the OECD's minimum of 30 students and 5 schools [18, p. 19].
-- An asterisk marks countries that did not fully meet PISA's sampling standards in 2022 [16, pp. 15–19]. In Ireland, 77% of the students sampled took part in 2022, below the 80% standard [17, p. 333].
+- An asterisk marks countries that did not fully meet PISA's sampling standards in 2022 [16, pp. 15–19]. In Ireland, 77% of the eligible students took part in 2022, below the 80% standard [17, p. 333].
 - Nothing identifies students or schools, and only group results are saved.
 
 ## Run order
