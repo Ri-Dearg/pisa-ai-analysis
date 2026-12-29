@@ -1,0 +1,20 @@
+% Sources: outputs/tables/table11_fairness_countries.tex (countries_comparison.ipynb) and the
+% robustness cell of comparability_checks.ipynb (online schoolwork held constant).
+\begin{table}[t]
+\caption{Change from 2022 to 2025 in the gap between groups, on the 1--4 average, with 95\% BRR confidence intervals. In the first two columns, negative values mean that boys (or higher-ESCS students) fell further. ``Same-answer'' students ticked ``strongly disagree'' six times.}
+\label{tab:fairness}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Gap & Ireland & Other 17 & Ireland $-$ others \\
+\midrule
+Boys $-$ girls & \est{$-$0.068}{[$-$0.108, $-$0.029]} & \est{$-$0.015}{[$-$0.027, $-$0.003]} & \est{$-$0.053}{[$-$0.094, $-$0.012]} \\
+\addlinespace[3pt]
+\enspace without same-answer & \est{$-$0.055}{[$-$0.092, $-$0.018]} & \est{$-$0.007}{[$-$0.018, +0.003]} & \est{$-$0.048}{[$-$0.086, $-$0.009]} \\
+\addlinespace[6pt]
+High $-$ low ESCS & \est{+0.011}{[$-$0.027, +0.048]} & \est{$-$0.031}{[$-$0.043, $-$0.019]} & \est{+0.042}{[+0.002, +0.081]} \\
+\addlinespace[3pt]
+\enspace without same-answer & \est{$-$0.001}{[$-$0.038, +0.035]} & \est{$-$0.030}{[$-$0.040, $-$0.019]} & \est{+0.029}{[$-$0.009, +0.067]} \\
+\bottomrule
+\end{tabular*}
+\end{table}

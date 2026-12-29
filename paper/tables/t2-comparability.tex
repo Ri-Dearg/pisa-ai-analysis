@@ -1,0 +1,32 @@
+% Sources: comparability_checks.ipynb (scoring and RMSD), and the multi-group CFA, fairness and
+% alpha cells of info_checking_analysis.ipynb (outputs/tables/table2_comparability.tex and
+% table6_fairness_measurement.tex).
+\begin{table}[t]
+\caption{Comparability of the two surveys: each check, the rule for passing it, and the result. $\Delta$ is the change in fit when loadings and then intercepts are held equal.}
+\label{tab:comparability}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Check & Rule & Result \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Scoring of the OECD's index}} \\
+\enspace Same answers, same value & Within 0.01 & Largest gap 0.003$^{a}$ \\
+\addlinespace[2pt]
+\multicolumn{3}{@{}l}{\emph{OECD trend checks, Ireland}} \\
+\enspace Largest RMSD & $\leq 0.25$ & 0.18 (2022), 0.14 (2025) \\
+\enspace Cronbach's $\alpha$ of the six & $\geq 0.60$ & 0.79 (2022), 0.84 (2025) \\
+\addlinespace[2pt]
+\multicolumn{3}{@{}l}{\emph{Two-factor CFA, 2022 against 2025}} \\
+\enspace Equal loadings & $\Delta$CFI $\geq -0.010$ & $-$0.001 \\
+\enspace Equal intercepts & $\Delta$CFI $\geq -0.010$ & $-$0.003 \\
+\enspace Either step & $\Delta$RMSEA $\leq 0.015$ & No rise \\
+\enspace Overall fit: CFI & $\geq 0.95$ & 0.957 \\
+\enspace Overall fit: RMSEA & $\leq 0.06$ & 0.104 (\emph{not met}) \\
+\addlinespace[2pt]
+\multicolumn{3}{@{}l}{\emph{Two-factor CFA, between groups in each cycle}$^{b}$} \\
+\enspace Either step & $\Delta$CFI $\geq -0.010$ & Largest $\Delta$ $-$0.004 \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+{\footnotesize\raggedright $^{a}$In 34 of 35 countries, Ireland included. The exception is Japan. $^{b}$Boys and girls, higher and lower ESCS, and immigrant and native students. RMSEA does not rise.\par}
+\end{table}
