@@ -9,9 +9,8 @@
 \graphicspath{{figures/}}
 
 % An estimate with its interval underneath, for narrow tables
-\newcommand{\est}[2]{
-  \begin{tabular}{@{}c@{}}#1\\[-1pt]{\scriptsize #2}
-\end{tabular}}
+\newcommand{\est}[2]{%
+  \begin{tabular}[t]{@{}c@{}}#1\\[-1pt]{\scriptsize #2}\end{tabular}}
 
 % Marks text that still has to be filled in. It prints in red so it can't be missed.
 \newcommand{\todo}[1]{\textcolor{red}{\textbf{[#1]}}}
