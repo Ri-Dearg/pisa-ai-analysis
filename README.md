@@ -1,6 +1,6 @@
 # CA2: checking and discussing online information (PISA 2022 and 2025)
 
-Code for the Data Analytics CA2 paper (TU Dublin, MSc Human-Centred AI): *Are Irish 15-Year-Olds Checking Online Information Less? A Comparison of PISA 2022 and 2025 Across 18 OECD Countries*.
+Code for the Data Analytics CA2 paper (TU Dublin, MSc Human-Centred AI): *Are Irish 15-Year-Olds Checking Online Information Less? Comparing Ireland with 17 OECD Countries, PISA 2022 to 2025*.
 
 > **AI-generated:** this README was written with an AI tool, from the repository's code and outputs. The paper's statements describe how AI tools were used across the project, including the code.
 
