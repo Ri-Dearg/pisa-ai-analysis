@@ -18,8 +18,8 @@ Flagging wrong information does not fall (\(+0.8\)~pp [\(-1.1\), \(+2.8\)], \(p 
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.86\columnwidth]{fig8_allowances}
-  \caption{Change in the average of the six answers in Ireland (1--4 scale), PISA 2022 to 2025, once each explanation is allowed for, with 95\% BRR confidence intervals. The dotted line is the change with nothing allowed for. The explanations overlap, so the rows do not add up.}
-  \Description{Dot plot with seven rows. The change is \(-0.119\) with nothing allowed for, between \(-0.087\) and \(-0.123\) with one explanation allowed for, and \(-0.058\) with all of them. No interval reaches zero.}
+  \caption{Change in the average of the six answers in Ireland (1--4 scale), PISA 2022 to 2025, under each adjustment, with 95\% BRR confidence intervals. The dotted line marks the unadjusted estimate. Adjustments overlap, so the rows do not add up.}
+  \Description{Dot plot with seven rows. The change is \(-0.119\) unadjusted, between \(-0.087\) and \(-0.123\) under each single adjustment, and \(-0.058\) with all adjustments combined. No interval reaches zero.}
   \label{fig:allowances}
 \end{figure}
 
@@ -32,7 +32,36 @@ Part of the fall is a change in how students answer. The share who ticked ``stro
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.86\columnwidth]{fig5_comparison_questions}
-  \caption{Change in the weighted percentage who agree, Ireland, PISA 2022 to 2025, with 95\% BRR confidence intervals. Circles are the six questions, and squares the 15 comparison questions. Dotted lines show the average of each set, and the grey band is the \(\pm 3\)~pp region.}
-  \Description{Dot plot in four groups. Five of the six questions on online information fall by 5 to 11 points and lie outside the grey band. The 15 comparison questions move by between \(-6\) and \(+5\) points, with an average of \(-1.6\).}
+  \caption{Change in the weighted percentage who agree, Ireland, PISA 2022 to 2025, with 95\% BRR confidence intervals. Circles are the six questions, and squares the 15 comparison questions. Dotted lines show the average of each group, and the grey band is the \(\pm 3\)~pp region.}
+  \Description{Dot plot in four groups. Five of the six questions on online information fall by 5 to 11~pp and lie outside the grey band. The 15 comparison questions move by between \(-6\) and \(+5\)~pp, with an average of \(-1.6\).}
   \label{fig:comparison}
 \end{figure}
+
+\subsection{Is the Fall Particular to Ireland? (H0b)}\label{sec:countries}
+The fall is only partly particular to Ireland. The average falls significantly in 14 of the 18 countries and rises significantly in Korea, T\"urkiye, and Japan (Figure~\ref{fig:countries}). It falls by 0.054 [0.031, 0.077] more in Ireland than in the other 17 (\(p < 0.001\)), and agreement by 4.5~pp [3.0, 5.9] more. H0b is rejected. Students who ticked ``strongly disagree'' six times matter more elsewhere as without them, the mean fall across the 18 halves, from 0.068 to 0.034. Without anyone who gave the same answer six times, approximately a quarter of students, Ireland falls by 0.097 [0.077, 0.118], still 0.031 [0.010, 0.052] more than the others.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.86\columnwidth]{fig3_countries}
+  \caption{Change in the average of the six answers (1--4 scale), PISA 2022 to 2025, 18 OECD countries, with 95\% BRR confidence intervals. Hollow squares leave out students who ticked ``strongly disagree'' six times. The dashed line is the average of the 18. *PISA sampling standards not fully met in 2022. \textdagger Between 50\% and 75\% answered all six questions in at least one year.}
+  \Description{Dot plot of 18 OECD countries ordered by change. Austria has the largest fall, Ireland the sixth largest, and Korea, T\"urkiye and Japan rise.}
+  \label{fig:countries}
+\end{figure}
+
+More than half of Ireland's extra fall goes with less schoolwork online. Online schoolwork falls more in Ireland than in any of the other 27 countries, from 3.20 to 3.03, and rises slightly in the other 17 OECD members (\(+0.05\)). For example, the share who search online for school information at least weekly drops from 51.5\% to 37.4\%. Neither year group nor time of year explain this. Holding online schoolwork constant reduces Ireland's extra fall from 0.054 to 0.010 [\(-0.013\), 0.034] on the six-item average (statistically indistinguishable from zero), and from 4.5 to 2.1~pp [0.6, 3.5] in agreement. The remaining difference is concentrated in discussing with teachers and family, and checking before sharing (Table~\ref{tab:change}).
+
+The link is with schoolwork and not with screens in general: holding constant digital use in lessons or leisure leaves an extra fall of 0.059 or 0.050. It also appears between countries (Spearman's \(\rho = +0.62\), \(p = 0.008\); Figure~\ref{fig:schoolwork}), whereas weekly AI use outside school shows none (\(\rho = -0.08\), \(p = 0.75\)). The end of remote teaching is one possible reason for the drop in schoolwork. While schools were closed, 71.6\% of Irish students were sent assignments every day or almost every day, against 41.1\% elsewhere, and online schoolwork has since fallen further where schools did more (\(\rho = -0.61\), \(p = 0.008\)).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.86\columnwidth]{fig7_schoolwork}
+  \caption{Change in online schoolwork (1--5 scale) against change in the average of the six answers (1--4 scale), PISA 2022 to 2025, 18 OECD countries.}
+  \Description{Scatter plot of 18 OECD countries. Countries where online schoolwork fell further also tend to fall further on the six answers. Ireland has the largest fall in online schoolwork.}
+  \label{fig:schoolwork}
+\end{figure}
+
+A less expected result is that students also talk with their families less. Talk at home drops in 16 of the 18 countries, by 9.0~pp [7.4, 10.5] in Ireland and 5.4~pp on average elsewhere. It goes with the part of the fall that countries share. Holding it constant takes approximately a quarter off the fall, both in Ireland (0.123 to 0.095) and elsewhere (0.066 to 0.048), whereas most of Ireland's extra fall stays (0.047 [0.024, 0.069] of 0.057).
+
+Holding both online schoolwork and talk at home constant removes roughly 40\% of Ireland's fall, reducing it from 0.130 to 0.077 [0.055, 0.100] among the 9,222 complete-case students. Each measure also aligns with its matching habit: in joint regressions, searching and browsing for school is more strongly associated with comparing sources than other online schoolwork in 17 of 18 countries, and talk at home is most strongly associated with discussing with family in all 18.
+
+Evidence on lessons is weaker because PISA asked about them only in 2025. In Ireland, students who judge online information in class very often rather than never or almost never are far more likely to compare sources (82.0\% against 44.6\%) and discuss accuracy with teachers (60.9\% against 24.3\%). Irish students judge online information in lessons more often than others (81.8\% against 74.2\%), but judge AI-generated information far less (47.2\% against 63.0\%, second lowest of 18).
